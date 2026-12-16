@@ -61,7 +61,7 @@ class Config:
     approval_mode: str = "code"
     approval_notify_urls: list[str] = field(default_factory=list)
 
-    state_dir: str = "/var/lib/qbittorrent-agent"
+    state_dir: str = "/var/lib/qbittorrent"
 
     @property
     def state_path(self) -> str:
@@ -107,5 +107,5 @@ class Config:
             bus_port=_int("AGENT_BUS_PORT", 8765),
             approval_mode=os.environ.get("APPROVAL_MODE", "").strip().lower() or "code",
             approval_notify_urls=_list("APPROVAL_NOTIFY_URLS"),
-            state_dir=os.environ.get("STATE_DIR", "").strip() or "/var/lib/qbittorrent-agent",
+            state_dir=os.environ.get("STATE_DIR", "").strip() or "/var/lib/qbittorrent",
         )

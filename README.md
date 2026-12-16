@@ -1,4 +1,4 @@
-# qbittorrent-agent
+# qbittorrent
 
 Looks after the torrents in a qBittorrent instance:
 
@@ -56,8 +56,8 @@ A new deployment sends its first report at the next `REPORT_HOUR`; the removal c
 ## Doing a run by hand
 
 ```bash
-docker exec qbittorrent-agent python -m qbittorrent_agent check           # changes nothing, prints each torrent's fate
-docker exec qbittorrent-agent touch /var/lib/qbittorrent-agent/run-now    # a real check and report, within a minute
+docker exec qbittorrent python -m qbittorrent check           # changes nothing, prints each torrent's fate
+docker exec qbittorrent touch /var/lib/qbittorrent/run-now    # a real check and report, within a minute
 ```
 
 ## Deployment
@@ -65,7 +65,7 @@ docker exec qbittorrent-agent touch /var/lib/qbittorrent-agent/run-now    # a re
 Every push to `main` runs the tests, then deploys to the Docker host with `agent-deploy`, a small root-owned
 script that builds the image and replaces the container. To run it elsewhere, build the `Dockerfile` and pass the
 settings in `.env.example`. State (removals since the last report, problems already reported, unsent messages)
-is in the `qbittorrent-agent-data` volume.
+is in the `qbittorrent-data` volume.
 
 ### Secrets and variables
 

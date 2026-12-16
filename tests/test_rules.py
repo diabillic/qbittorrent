@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from qbittorrent_agent.rules import Verdict, clean, judge
+from qbittorrent.rules import Verdict, clean, judge
 
 DAY, NOW = 86400, 1_764_600_000
 cfg = SimpleNamespace(max_ratio=1.0, max_age_days=15.0, keep_tags=["keep"])

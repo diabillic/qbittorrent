@@ -1,7 +1,7 @@
 from datetime import datetime
 from types import SimpleNamespace
 
-from qbittorrent_agent.report import build, when
+from qbittorrent.report import build, when
 
 DAY, GB = 86400, 1024 ** 3
 NOW = datetime(2026, 12, 1, 9, 0).timestamp()

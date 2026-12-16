@@ -3,10 +3,10 @@ from datetime import datetime
 
 import pytest
 
-from qbittorrent_agent.__main__ import Agent
-from qbittorrent_agent.config import Config
-from qbittorrent_agent.qbit import QBitError
-from qbittorrent_agent.state import State
+from qbittorrent.__main__ import Agent
+from qbittorrent.config import Config
+from qbittorrent.qbit import QBitError
+from qbittorrent.state import State
 
 DAY, GB = 86400, 1024 ** 3
 NOW = datetime(2026, 12, 4, 12, 0).timestamp()

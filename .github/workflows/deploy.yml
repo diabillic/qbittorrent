@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-qbittorrent-agent
+  group: deploy-qbittorrent
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build the image
-        run: docker build --pull --build-arg PATCHED_AT="$(date -u +%s)" --build-arg REVISION="$GITHUB_SHA" -t qbittorrent-agent:ci .
+        run: docker build --pull --build-arg PATCHED_AT="$(date -u +%s)" --build-arg REVISION="$GITHUB_SHA" -t qbittorrent:ci .
 
   # Deploys only from main, never for pull requests, and only once AGENT_HOST is configured
   # (see README: Secrets and variables), so a fresh clone doesn't queue jobs for a missing runner.
@@ -40,7 +40,7 @@ jobs:
     runs-on: [self-hosted, proxmox]
     env:
       AGENT_HOST: ${{ vars.AGENT_HOST }}
-      AGENT_NAME: qbittorrent-agent
+      AGENT_NAME: qbittorrent
       DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET || 'lxc' }}
       BUS_HOST_PORT: ${{ vars.BUS_HOST_PORT }}
     steps:
@@ -68,7 +68,7 @@ jobs:
           [ -n "$QBIT_URL" ] || { echo "::error::repo variable QBIT_URL is required"; exit 1; }
           [ -n "$NOTIFY_URLS" ] || { echo "::error::secret NOTIFY_URLS is required"; exit 1; }
           mkdir -p stage/context
-          cp -r qbittorrent_agent requirements.txt Dockerfile .dockerignore stage/context/
+          cp -r qbittorrent requirements.txt Dockerfile .dockerignore stage/context/
           (umask 077; : > stage/agent.env)
           for v in ALERT_RELAY_URL ALERT_TOKEN QBIT_URL QBIT_USERNAME REPORT_HOUR CHECK_MINUTES MAX_RATIO MAX_AGE_DAYS KEEP_TAGS REMOVE AGENT_BUS_PORT APPROVAL_MODE QBIT_PASSWORD NOTIFY_URLS AGENT_BUS_TOKEN APPROVAL_NOTIFY_URLS; do
             if [ -n "${!v}" ]; then printf '%s=%s\n' "$v" "${!v}" >> stage/agent.env; fi

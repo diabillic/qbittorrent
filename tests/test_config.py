@@ -1,6 +1,6 @@
 import pytest
 
-from qbittorrent_agent.config import Config
+from qbittorrent.config import Config
 
 NAMES = ("QBIT_URL", "QBIT_USERNAME", "QBIT_PASSWORD", "NOTIFY_URLS", "REPORT_HOUR", "CHECK_MINUTES",
          "MAX_RATIO", "MAX_AGE_DAYS", "KEEP_TAGS", "REMOVE", "AGENT_BUS_TOKEN", "AGENT_BUS_PORT", "STATE_DIR")
@@ -18,7 +18,7 @@ def test_defaults(monkeypatch):
     c = Config.from_env()
     assert (c.qbit_url, c.report_hour, c.check_minutes, c.max_ratio, c.max_age_days, c.keep_tags, c.remove) == \
         ("http://q:8080", 8, 15, 1.0, 15.0, ["keep"], True)
-    assert c.state_dir == "/var/lib/qbittorrent-agent"
+    assert c.state_dir == "/var/lib/qbittorrent"
 
 
 @pytest.mark.parametrize("kv", [{"QBIT_URL": ""}, {"NOTIFY_URLS": ""}, {"QBIT_URL": "ftp://q"},

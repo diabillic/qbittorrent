@@ -1,4 +1,4 @@
-"""Entry point: python -m qbittorrent_agent [check]
+"""Entry point: python -m qbittorrent [check]
 
 Every CHECK_MINUTES: removes finished torrents (with their files) whose ratio reached MAX_RATIO or that
 were added MAX_AGE_DAYS ago, and posts each removal. Once a day at REPORT_HOUR: posts every torrent with
@@ -25,7 +25,7 @@ from .report import age, build, fate, reason, size, when
 from .rules import DAY, clean, finished, judge
 from .state import State
 
-log = logging.getLogger("qbittorrent_agent")
+log = logging.getLogger("qbittorrent")
 
 TICK = 60
 LOOP_WITHIN = 600  # a tick reads the list at most twice and removes a few torrents
@@ -274,7 +274,7 @@ def main() -> None:
     agent = Agent(cfg, State(cfg.state_path), Outbox(cfg.notify_urls, avatar=AVATAR), qbit, runtime)
     if cfg.bus_token and cfg.bus_port:
         approvals = Approvals("qbittorrent", cfg.approval_notify_urls, mode=cfg.approval_mode)
-        serve_mcp("0.0.0.0", cfg.bus_port, cfg.bus_token, agent.tools(), "qbittorrent-agent", approvals)
+        serve_mcp("0.0.0.0", cfg.bus_port, cfg.bus_token, agent.tools(), "qbittorrent", approvals)
         health.endpoint("agent bus", f"http://127.0.0.1:{cfg.bus_port}/health")
     log.info("Starting: check every %d min, report at %02d:00, ratio %g, age %g days, remove=%s, bus=%s",
              cfg.check_minutes, cfg.report_hour, cfg.max_ratio, cfg.max_age_days, cfg.remove, bool(cfg.bus_token))

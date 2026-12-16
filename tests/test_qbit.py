@@ -1,7 +1,7 @@
 import pytest
 import requests
 
-from qbittorrent_agent.qbit import QBit, QBitError
+from qbittorrent.qbit import QBit, QBitError
 
 BASE = "http://q:8080"
 
